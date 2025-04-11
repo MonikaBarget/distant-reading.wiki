@@ -14,6 +14,26 @@ Specifying a `layout` key in `themeConfig` breaks VitePress builds. Layouts must
 VitePress layout looked correct in Chrome but defaulted to mobile view in Firefox. Browser CSS differences required full cross-browser debugging and layout validation.
 </details>
 
+<details><summary>### Check Braces and Brackets</summary>
+Mismatched or missing brackets and braces in `config.mts` lead to build failures. Carefully check all `[ ... ]` and `{ ... }` blocks for closure and alignment.
+</details>
+
+<details><summary>### Use Linting Tools</summary>
+Run `tsc config.mts` or `eslint` to catch syntax errors like stray commas or wrong array structures. These tools identify errors before the build process fails.
+</details>
+
+<details><summary>### Validate TypeScript Syntax</summary>
+Ensure `.mts` files follow strict TypeScript rules. Incorrectly typed objects or invalid structure will block VitePress builds. Follow `.ts` standards throughout the config file.
+</details>
+
+<details><summary>### Inspect Entire File</summary>
+Manually check for bracket and comma placement throughout `config.mts`. Most build errors arise near trailing commas or half-closed blocks flagged by your editor or compiler.
+</details>
+
+<details><summary>### Rebuild and Verify</summary>
+After fixes, run `npm run build` again to check if the site compiles. Share config snippets for help if errors persist after syntax corrections.
+</details>
+
 <details><summary> ### VitePress: Double Sidebar Issue</summary>
 Duplicate sidebars appeared due to overlapping config entries or CSS imports. One sidebar was empty, the other functional — both required cleanup for clarity.
 </details>
