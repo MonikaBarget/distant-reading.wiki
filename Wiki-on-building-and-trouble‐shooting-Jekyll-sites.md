@@ -43,10 +43,32 @@ Install Linkinator using `npm install -g linkinator`, then run it on your GitHub
 </details>
 
 <details><summary> ### Automating Link Checks in package.json</summary>
-Add `"check-links": "blc https://yourusername.github.io/your-repo/ -ro"` to your `package.json` scripts and run with `npm run check-links` for routine checks.
+Add `"check-links": "blc https://yourusername.github.io/your-repo/ -ro"` to your `package.json` scripts and run with `npm run check-links` for routine checks. Example:
+
+```json
+  // package.json
+  {
+    "scripts": {
+      "check-links": "blc https://yourusername.github.io/your-repo/ -ro"
+    }
+  }
+  // Run with:
+  npm run check-links
+  ```  
+
 </details>
 
 <details><summary> ### CI/CD Integration for Link Checks</summary>
-Automate broken link detection via GitHub Actions. Add a step in your workflow YAML to run `npm run check-links` during the build process.
+Automate broken link detection via GitHub Actions. Add a step in your workflow YAML to run `npm run check-links` during the build process:
+
+ ```yaml
+  jobs:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Check links
+          run: npm run check-links
+  ```
+
 </details>
 
